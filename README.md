@@ -1,84 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Sign SaaS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A multi-tenant electronic signature and document management SaaS application built with **Laravel 10**, **Vue 3**, **Inertia.js**, and **Tailwind CSS v4**. Designed for seamless browser-based PDF viewing, interactive signature capture, automated PDF stamping, Stripe subscription billing, and production-grade OpenTelemetry observability.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Interactive Document Signing:** Client-side PDF rendering via `pdfjs-dist`, smooth canvas signature capture (`signature_pad`), QR code verification embedding, and server-side PDF stamping (`FPDI` / `TCPDF`).
+- **SaaS Billing & Subscriptions:** Full-stack **Stripe** integration (`stripe/stripe-php` & `@stripe/stripe-js`) supporting checkout flows, webhook handling, and subscription lifecycle management.
+- **Cloud Storage & Transactional Email:** Secure document storage on **AWS S3** (`league/flysystem-aws-s3-v3`) and automated notifications via **Resend**.
+- **Modern Reactive UI:** Built with Vue 3, Inertia.js, Reka UI headless primitives, TanStack Table, and ApexCharts / Unovis analytics dashboards.
+- **Production Observability:** End-to-end distributed tracing, metrics, and correlated logs powered by **OpenTelemetry** and **SigNoz**.
+- **Automated CI/CD & Testing:** Unit and feature test suites for both PHP (`PHPUnit`) and JavaScript (`Vitest`), containerized with Docker and deployed via Jenkins CI to AWS EC2.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Testing
+## Tech Stack
 
-For Jenkins CI and AWS EC2 deployment, see [the deployment runbook](docs/deployment/jenkins-aws.md).
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | PHP 8.3, Laravel 10, Laravel Sanctum, Laravel Breeze, Inertia.js |
+| **Frontend** | Vue 3, Vite, Tailwind CSS v4, Reka UI, TanStack Table, Lucide Icons |
+| **PDF & Signing** | `pdfjs-dist`, `signature_pad`, `setasign/fpdi`, `tecnickcom/tcpdf`, `qrcode` |
+| **Payments & Storage** | Stripe (`stripe-php`, `@stripe/stripe-js`), AWS S3, Resend |
+| **Observability** | OpenTelemetry PHP SDK & OTLP Exporter, SigNoz |
+| **Testing & DevOps** | Vitest, Vue Test Utils, PHPUnit, Docker, Jenkins CI, AWS EC2 |
 
-For local SigNoz traces, metrics, and correlated logs, see [the observability runbook](docs/observability.md).
+---
 
-Run the JavaScript unit suite with:
+## Getting Started
 
+### Prerequisites
+
+- PHP `^8.3` & Composer
+- Node.js `20+` & npm
+- Docker & Docker Compose (optional, for containerized services)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/fikriislamyy/esign-saas.git
+   cd esign-saas
+   ```
+
+2. **Install PHP and JavaScript dependencies:**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Update `.env` with your database, AWS S3, Stripe (`STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`), and Resend credentials.
+
+4. **Run database migrations:**
+   ```bash
+   php artisan migrate
+   ```
+
+5. **Start the development servers:**
+   ```bash
+   php artisan serve
+   npm run dev
+   ```
+
+---
+
+## Testing & Verification
+
+Run the frontend unit test suite with Vitest:
 ```bash
 npm test
 ```
 
-Run the PHP suite in the application container with:
-
+Run the backend PHPUnit test suite inside the application container:
 ```bash
 docker exec esign-app php artisan test
 ```
 
-## Learning Laravel
+Run both suites together:
+```bash
+npm run test:all
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Operations & Runbooks
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **CI/CD & Deployment:** For Jenkins pipeline configuration and AWS EC2 deployment procedures, see [docs/deployment/jenkins-aws.md](docs/deployment/jenkins-aws.md).
+- **Observability:** For local SigNoz traces, metrics, and correlated log setup, see [docs/observability.md](docs/observability.md).
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced under the [MIT License](https://opensource.org/licenses/MIT).
